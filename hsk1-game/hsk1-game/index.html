@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>汉语冒险 · HSK 1</title>
+<style>
+:root{--bg:#0d0709;--card:#22131a;--tx:#fff6f2;--mut:#c9a9b0;--pk:#ff4f9a;--rd:#d7263d;--gd:#f2c14e;--ok:#3ddc97;--bad:#ff5c6c;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#fff7f5;--card:#fff;--tx:#2a1218;--mut:#7a5560;--gd:#b7791f;color-scheme:light}}
+:root[data-theme="dark"]{--bg:#0d0709;--card:#22131a;--tx:#fff6f2}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background-color:var(--bg);background-image:radial-gradient(circle at 12% 0,rgba(255,79,154,.2),transparent 40%),radial-gradient(circle at 92% 15%,rgba(215,38,61,.22),transparent 40%);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:900px;margin:auto;padding:12px;position:relative}
+.top{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.logo{font-size:1.2rem;color:var(--gd);margin-right:auto}
+.pill{background:var(--card);border:1px solid rgba(242,193,78,.35);border-radius:99px;padding:2px 10px;font-size:.85rem}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+button{font:inherit;cursor:pointer;border-radius:12px;padding:9px 13px;color:var(--tx)}
+.b{background:linear-gradient(135deg,var(--pk),var(--rd));color:#fff;border:0}
+.g{background:transparent;border:1px solid var(--gd)}
+button:disabled{cursor:default}
+.card{background:var(--card);border:1px solid rgba(242,193,78,.25);border-radius:16px;padding:14px;margin:10px 0}
+.c{text-align:center}.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px;margin-top:12px}
+.wd{display:flex;flex-direction:column;gap:2px;align-items:center;background:var(--card);border:1px solid var(--pk);padding:12px 6px}
+.wd.lock{opacity:.5;border-color:var(--mut)}.ic{font-size:2rem}
+.hz{font-size:2.6rem;color:var(--gd);font-family:"Noto Serif SC","Songti SC",serif;line-height:1.3}
+.hz2{font-size:1.4rem;color:var(--gd);font-family:"Noto Serif SC","Songti SC",serif}
+.bar{display:flex;justify-content:space-between;gap:8px;color:var(--mut)}
+.pr{font-size:1.15rem;margin-bottom:10px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.op{background:var(--card);border:1px solid var(--pk);font-size:1.05rem}
+.op.ok{background:var(--ok);color:#062;animation:pop .4s}.op.no{background:var(--bad);color:#fff}
+.ans{min-height:48px;border-bottom:2px dashed var(--gd);margin:8px 0;display:flex;flex-wrap:wrap;gap:6px}
+.tks{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.bad{border-left:4px solid var(--bad);padding-left:10px;margin:10px 0;text-align:left}.gd{color:var(--gd);font-weight:700;animation:pop .5s}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.mc{height:84px;background:var(--card);border:1px solid var(--pk);padding:4px;font-size:.95rem}.mc.up{border-color:var(--gd)}
+.bars{display:flex;gap:6px;align-items:flex-end;height:100px}.bars i{flex:1;background:linear-gradient(var(--pk),var(--rd));border-radius:6px 6px 0 0;min-height:2px}
+.pg{height:10px;background:rgba(255,255,255,.12);border-radius:9px;overflow:hidden}.pg i{display:block;height:100%;background:linear-gradient(90deg,var(--pk),var(--gd))}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{padding:6px 8px;border-bottom:1px solid rgba(242,193,78,.2);text-align:left}
+summary{cursor:pointer}.wr{padding:3px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.t{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--gd);color:#1a0b10;padding:8px 14px;border-radius:12px;z-index:9}
+.pt{position:fixed;top:0;opacity:.35;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{from{transform:translateY(-10vh) rotate(0)}to{transform:translateY(110vh) rotate(360deg)}}
+@keyframes pop{50%{transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.pt{display:none}*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap"><header id="hd"></header><main id="v"></main></div>
+<script>
+/* ===== DADOS: HSK 1 tradicional (HSK 2.0), 150 palavras, 15 mundos =====
+   Formato do vocabulário: hanzi|pinyin|português ; ... */
+const W=[
+["Cumprimentos","🏮","Tom 3 + tom 3: o primeiro soa como tom 2 (你好 = ní hǎo). Adjetivo dispensa o verbo ser: 你好 = você (está) bem.","你|nǐ|você;好|hǎo|bom, bem;你们|nǐmen|vocês;对不起|duìbuqǐ|desculpe;没关系|méi guānxi|não tem problema;谢谢|xièxie|obrigado(a);不|bù|não;不客气|bú kèqi|de nada;再见|zàijiàn|tchau;请|qǐng|por favor, convidar"],
+["Apresentações","🌸","Ordem das palavras: sujeito + verbo + objeto (我是学生 = eu sou estudante). 吗 no fim faz pergunta de sim/não.","我|wǒ|eu;我们|wǒmen|nós;他|tā|ele;她|tā|ela;是|shì|ser, é;叫|jiào|chamar-se;什么|shénme|o quê, qual;名字|míngzi|nome;吗|ma|partícula de pergunta;呢|ne|e quanto a...?"],
+["Pessoas e países","🏯","不 + verbo nega: 我不是老师. Antes de tom 4, 不 vira bú (不是 = bú shì).","人|rén|pessoa;中国|Zhōngguó|China;北京|Běijīng|Pequim;老师|lǎoshī|professor(a);学生|xuésheng|estudante;同学|tóngxué|colega de classe;朋友|péngyou|amigo(a);认识|rènshi|conhecer (alguém);高兴|gāoxìng|contente;谁|shéi|quem"],
+["Família","🐉","的 indica posse: 我的妈妈 = minha mãe. 有 = ter; a negação é 没有 (nunca 不有).","爸爸|bàba|pai;妈妈|māma|mãe;儿子|érzi|filho;女儿|nǚ’ér|filha;家|jiā|casa, família;的|de|partícula de posse;和|hé|e, com;个|gè|classificador geral;有|yǒu|ter;没有|méiyǒu|não ter"],
+["Números","🎋","1 a 10: 一二三四五六七八九十. 11 = 十一, 20 = 二十. 一 antes de tom 4 vira yí (一个 = yí ge).","一|yī|um;二|èr|dois;三|sān|três;四|sì|quatro;五|wǔ|cinco;六|liù|seis;七|qī|sete;八|bā|oito;九|jiǔ|nove;十|shí|dez"],
+["Datas","📅","Datas vão do maior ao menor: 2026年12月1号. Pergunta: 今天几号? 几 serve para números pequenos; 多少 para quantidades maiores.","岁|suì|anos (idade);月|yuè|mês, lua;年|nián|ano;号|hào|dia do mês;星期|xīngqī|semana;今天|jīntiān|hoje;明天|míngtiān|amanhã;昨天|zuótiān|ontem;几|jǐ|quantos (pequeno número);多少|duōshao|quanto, quantos"],
+["Horas","⏰","Hora = número + 点 (三点 = 3 horas). O tempo vem antes do verbo: 我八点吃饭.","现在|xiànzài|agora;点|diǎn|hora (em ponto);分钟|fēnzhōng|minuto;时候|shíhou|momento;上午|shàngwǔ|manhã;中午|zhōngwǔ|meio-dia;下午|xiàwǔ|tarde;睡觉|shuìjiào|dormir;回|huí|voltar;来|lái|vir"],
+["Comida e bebida","🍵","吃 (comer) e 喝 (beber) vêm antes do objeto: 我喝茶. Para contar, use classificador: 一杯水 (um copo de água).","吃|chī|comer;喝|hē|beber;茶|chá|chá;水|shuǐ|água;米饭|mǐfàn|arroz cozido;菜|cài|prato, verdura;苹果|píngguǒ|maçã;水果|shuǐguǒ|fruta;杯子|bēizi|copo, xícara;饭馆|fànguǎn|restaurante"],
+["Compras","🛍️","Preço: 多少钱? Resposta: número + 块 (yuan). 太 intensifica: 太大了 = grande demais.","买|mǎi|comprar;钱|qián|dinheiro;块|kuài|yuan (moeda);商店|shāngdiàn|loja;东西|dōngxi|coisa;衣服|yīfu|roupa;漂亮|piàoliang|bonito(a);大|dà|grande;小|xiǎo|pequeno;太|tài|demais"],
+["Lugares","⛩️","在 indica onde algo está: 我在家. O lugar vem depois de 在: 在桌子上 = em cima da mesa. 这/那/哪 = este/aquele/qual.","去|qù|ir;在|zài|estar em;里|lǐ|dentro;上|shàng|em cima, subir;下|xià|embaixo, descer;前面|qiánmiàn|à frente;后面|hòumiàn|atrás;哪|nǎ|qual;哪儿|nǎr|onde;那|nà|aquele;这|zhè|este"],
+["Estudo e trabalho","🎓","工作 é verbo e substantivo. Estrutura: 在 + lugar + verbo: 我在学校学习.","工作|gōngzuò|trabalho, trabalhar;学习|xuéxí|estudar;学校|xuéxiào|escola;医院|yīyuàn|hospital;医生|yīshēng|médico(a);先生|xiānsheng|senhor;小姐|xiǎojiě|senhorita;汉语|Hànyǔ|língua chinesa;字|zì|caractere;书|shū|livro"],
+["Clima","🌧️","很 + adjetivo: 很热 (é quente). 怎么样 pergunta como algo está: 天气怎么样?","天气|tiānqì|tempo (clima);怎么样|zěnmeyàng|como está?;冷|lěng|frio;热|rè|quente;下雨|xiàyǔ|chover;很|hěn|muito;都|dōu|todos;些|xiē|alguns;少|shǎo|pouco;多|duō|muito, muitos"],
+["Ações","✍️","会 = saber fazer (habilidade); 能 = poder (capacidade, permissão); 想 = querer. 我会说汉语.","做|zuò|fazer;看|kàn|ver, ler;看见|kànjiàn|avistar;听|tīng|ouvir;说|shuō|falar;写|xiě|escrever;读|dú|ler em voz alta;会|huì|saber (fazer);能|néng|poder, conseguir;想|xiǎng|querer, pensar"],
+["Dia a dia","📺","喜欢 + verbo/objeto: 我喜欢看电影. 怎么 pergunta o modo: 怎么去? (como ir?)","喜欢|xǐhuan|gostar;爱|ài|amar;住|zhù|morar;坐|zuò|sentar, ir de (transporte);开|kāi|abrir, dirigir;打电话|dǎ diànhuà|telefonar;电脑|diànnǎo|computador;电视|diànshì|televisão;电影|diànyǐng|filme;怎么|zěnme|como"],
+["Casa e viagem","✈️","了 depois do verbo marca ação concluída: 我买了衣服. 本 conta livros: 一本书. 喂 atende o telefone.","桌子|zhuōzi|mesa;椅子|yǐzi|cadeira;狗|gǒu|cachorro;猫|māo|gato;出租车|chūzūchē|táxi;飞机|fēijī|avião;喂|wèi|alô;本|běn|classificador de livros;了|le|partícula de ação concluída"]];
+const V=[];W.forEach((w,i)=>w[3].split(';').forEach(s=>{const[h,p,t]=s.split('|');V.push({id:V.length,h,p,t,w:i})}));
+/* Frases de apoio: palavras separadas por espaço | pinyin | português */
+const SENT=[["我 是 学生","wǒ shì xuésheng","Eu sou estudante"],["你 叫 什么 名字","nǐ jiào shénme míngzi","Como você se chama?"],["她 是 我 的 老师","tā shì wǒ de lǎoshī","Ela é minha professora"],["我 有 一 个 儿子","wǒ yǒu yí ge érzi","Eu tenho um filho"],["今天 几 号","jīntiān jǐ hào","Que dia é hoje?"],["现在 几 点","xiànzài jǐ diǎn","Que horas são?"],["我 想 喝 茶","wǒ xiǎng hē chá","Quero beber chá"],["这 个 多少 钱","zhè ge duōshao qián","Quanto custa este?"],["我 在 学校 学习 汉语","wǒ zài xuéxiào xuéxí Hànyǔ","Estudo chinês na escola"],["明天 天气 怎么样","míngtiān tiānqì zěnmeyàng","Como estará o tempo amanhã?"],["我 不 喜欢 吃 苹果","wǒ bù xǐhuan chī píngguǒ","Não gosto de comer maçã"],["他 会 说 汉语","tā huì shuō Hànyǔ","Ele sabe falar chinês"],["我 坐 出租车 去 商店","wǒ zuò chūzūchē qù shāngdiàn","Vou à loja de táxi"],["你 爸爸 在 医院 工作","nǐ bàba zài yīyuàn gōngzuò","Seu pai trabalha no hospital"],["我 的 猫 在 桌子 上","wǒ de māo zài zhuōzi shàng","Meu gato está em cima da mesa"]];
+/* Conversação: situação, resposta certa, 2 erradas, explicação */
+const CV=[["Alguém diz “你好!”. Como responder?","你好!","再见","不客气","Cumprimento se responde com 你好."],["Você agradece: “谢谢!”. O outro responde:","不客气","你好","对不起","不客气 = de nada."],["“你叫什么名字?” Responda dizendo seu nome:","我叫小明","没关系","再见","叫 = chamar-se: 我叫 + nome."],["“现在几点?” (Que horas são?)","三点","三号","三岁","Horas usam 点; 号 é dia do mês; 岁 é idade."],["“这个多少钱?” (Quanto custa?)","五块","五点","五岁","Preço usa 块 (yuan)."],["“你喜欢吃什么?” Diga que gosta de maçã:","我喜欢吃苹果","我叫苹果","再见","喜欢 + 吃 + comida."]];
+const TN=['neutro','1º tom (alto, plano)','2º tom (sobe)','3º tom (desce e sobe)','4º tom (cai)'];
+
+/* ===== ESTADO E UTILITÁRIOS ===== */
+const $=s=>document.querySelector(s),R=a=>a[Math.random()*a.length|0],sh=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+const today=()=>new Date().toLocaleDateString('sv');
+const def={xp:0,coins:0,streak:0,last:'',days:{},best:{},unl:1,st:{},lrn:{},hist:[],plan:{},paid:{},lives:0,snd:1};
+let S,Z=null,TM=null,F,L,M;
+function load(){S=JSON.parse(JSON.stringify(def));try{Object.assign(S,JSON.parse(localStorage.getItem('hsk1')||'{}'))}catch(e){}}
+function save(){try{localStorage.setItem('hsk1',JSON.stringify(S))}catch(e){}}
+function gain(x,c){const t=today();if(S.last!==t){const y=new Date(Date.now()-864e5).toLocaleDateString('sv');S.streak=S.last===y?S.streak+1:1;S.last=t}S.xp+=x;S.coins+=c||0;S.days[t]=(S.days[t]||0)+x;save();hdr()}
+function toast(m){const d=document.createElement('div');d.className='t';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+function beep(ok){if(!S.snd)return;try{const a=beep.a||(beep.a=new AudioContext()),o=a.createOscillator(),g=a.createGain();o.frequency.value=ok?660:180;o.connect(g);g.connect(a.destination);g.gain.value=.07;o.start();o.stop(a.currentTime+.15)}catch(e){}}
+function say(t){try{const vs=speechSynthesis.getVoices(),v=vs.find(v=>/^zh/i.test(v.lang));if(vs.length&&!v&&!say.w){say.w=1;toast('Sem voz chinesa neste aparelho: use o pinyin como guia.')}const u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){toast('Áudio indisponível neste navegador.')}}
+const tone=c=>/[āēīōūǖ]/.test(c)?1:/[áéíóúǘ]/.test(c)?2:/[ǎěǐǒǔǚ]/.test(c)?3:4;
+const wt=w=>{const s=S.st[w.id]||{c:0,e:0};return(1+3*s.e)/(1+.5*Math.min(s.c,6))};
+/* Repetição espaçada: erros pesam mais, acertos repetidos pesam menos */
+const wsrs=(p,n)=>p.map(w=>[Math.pow(Math.random(),1/wt(w)),w]).sort((a,b)=>b[0]-a[0]).slice(0,n).map(x=>x[1]);
+const fmt=s=>(s/60|0)+':'+String(s%60).padStart(2,'0');
+function view(h){$('#v').innerHTML=h}
+const ROUTES={};
+function go(v,...a){clearInterval(TM);scrollTo(0,0);ROUTES[v](...a)}
+function hdr(){$('#hd').innerHTML=`<div class="top"><b class="logo">🏮 汉语冒险 · HSK 1</b><span class="pill">Nível ${Math.floor(S.xp/150)+1}</span><span class="pill">⭐ ${S.xp} XP</span><span class="pill">🪙 ${S.coins}</span><span class="pill">🔥 ${S.streak}</span></div><nav>`+[['home','🗺️ Mapa'],['tons','🎧 Pronúncia'],['err','📝 Meus erros'],['simv','🎓 Simulado'],['dash','📊 Painel'],['plan','📅 Plano 30 dias'],['cfg','⚙️']].map(x=>`<button class="g" onclick="go('${x[0]}')">${x[1]}</button>`).join('')+'</nav>'}
+
+/* ===== MOTOR DE QUESTÕES ===== */
+/* mq: questão de múltipla escolha. k: 0 hanzi→pt, 1 pt→hanzi, 2 áudio→pt, 3 hanzi→pinyin */
+function mq(w,k,pl){if(pl.length<4)pl=V;const d=sh(pl.filter(x=>x.id!=w.id&&(k==3?x.p!=w.p:x.t!=w.t))).slice(0,3),ow=sh([w,...d]),f=k==1?x=>x.h:k==3?x=>x.p:x=>x.t;
+return{w,ow,o:ow.map(f),c:ow.indexOf(w),au:k==2?w.h:0,cat:k==2?'Auditiva':'Leitura',p:k==1?`Como se escreve “${w.t}”?`:k==3?`Qual o pinyin de <span class="hz2">${w.h}</span>?`:k==2?'Ouça e escolha o significado':`O que significa <span class="hz2">${w.h}</span>?`}}
+function mx(w,pl){let k=R([0,0,1,2,3]);if(k==2&&V.some(x=>x.id!=w.id&&x.p==w.p))k=0;return mq(w,k,pl)}
+function cq(s,pl){const tk=s[0].split(' '),t=R(tk.filter(x=>V.some(v=>v.h==x))),q=mq(V.find(v=>v.h==t),1,pl);q.p=`Complete: <span class="hz2">${tk.map(x=>x==t?'＿＿':x).join('')}</span><br><small>${s[2]}</small>`;q.cat='Leitura';return q}
+function oq(s){return{type:'ord',s,tk:sh(s[0].split(' ')),sel:[],cat:'Leitura',p:`Monte a frase: “${s[2]}”`,ans:s[0].replace(/ /g,'')+' · '+s[1],ex:'Ordem básica: sujeito + (tempo/lugar) + verbo + objeto.'}}
+const okS=i=>SENT.filter(s=>s[0].split(' ').every(t=>(V.find(v=>v.h==t)||{w:0}).w<=i));
+const ps=i=>{const a=okS(i);return a.length>=3?a:SENT};
+const pl=i=>V.filter(v=>v.w<=i);
+function quiz(c){clearInterval(TM);Z=Object.assign({i:0,ok:0,wr:[],xp:0,lv:3,t:c.time||0},c);if(Z.t)TM=setInterval(()=>{Z.t--;const e=$('#tm');if(e)e.textContent=fmt(Z.t);if(Z.t<=0)endQ()},1000);ask()}
+function ask(){if(Z.i>=Z.qs.length||(Z.lives&&Z.lv<=0))return endQ();const q=Z.qs[Z.i];
+let h=`<div class="bar"><span>${Z.title}</span><span>${Z.i+1}/${Z.qs.length}</span>${Z.t?`<b id="tm">${fmt(Z.t)}</b>`:''}${Z.lives?`<span>${'❤️'.repeat(Z.lv)}</span>`:''}</div><div class="card"><div class="pr">${q.p}</div>`;
+if(q.au)h+=`<p><button class="g" onclick="say(Z.qs[Z.i].au)">🔊 Ouvir de novo</button></p>`;
+h+=q.type=='ord'?`<div class="ans" id="ans"></div><div class="tks" id="tks"></div><button class="b" onclick="chk()">Verificar</button>`:`<div class="opts">`+q.o.map((o,k)=>`<button class="op" onclick="pick(${k})">${o}</button>`).join('')+'</div>';
+view(h+'<div id="fb"></div></div>');if(q.type=='ord')rord();if(q.au)say(q.au)}
+function rord(){const q=Z.qs[Z.i];$('#ans').innerHTML=q.sel.map(i=>`<button class="op" onclick="tg(${i})">${q.tk[i]}</button>`).join('')||'<small>toque nas palavras na ordem certa</small>';$('#tks').innerHTML=q.tk.map((t,i)=>q.sel.includes(i)?'':`<button class="op" onclick="tg(${i})">${t}</button>`).join('')}
+function tg(i){const q=Z.qs[Z.i];if(q.d)return;const j=q.sel.indexOf(i);j<0?q.sel.push(i):q.sel.splice(j,1);rord()}
+function chk(){const q=Z.qs[Z.i];if(q.d)return;q.d=1;const u=q.sel.map(i=>q.tk[i]).join(' ');fin(q,u==q.s[0],{h:u})}
+function pick(k){const q=Z.qs[Z.i];if(q.d)return;q.d=1;document.querySelectorAll('.op').forEach((b,j)=>{b.disabled=1;if(j==q.c)b.classList.add('ok');else if(j==k)b.classList.add('no')});fin(q,k==q.c,q.ow?q.ow[k]:{h:q.o[k]})}
+function fin(q,ok,u){q.r=ok;beep(ok);if(q.w){const s=S.st[q.w.id]||(S.st[q.w.id]={c:0,e:0,t:0});ok?s.c++:s.e++;s.t=Date.now()}
+if(ok){Z.ok++;Z.xp+=10;gain(10,1)}else{Z.wr.push({q,u});if(Z.lives)Z.lv--}save();
+if(Z.defer||(ok&&Z.fast)){Z.i++;return setTimeout(ask,Z.defer?0:450)}
+$('#fb').innerHTML=(ok?'<p class="gd">✨ 正确! +10 XP</p>':why(q,u))+'<button class="b" onclick="Z.i++;ask()">Continuar</button>'}
+/* Explicação de erro: 1) resposta certa 2) por quê 3) por que a sua está errada 4) exemplo */
+function why(q,u){const w=q.w;let h='<div class="bad">';
+if(w){h+=`<p>❌ Correta: <b>${w.h} (${w.p}) = ${w.t}</b></p><p>Por quê: ${W[w.w][2]}</p>`;if(u&&u.h&&u.h!=w.h)h+=`<p>Sua resposta, <b>${u.h}${u.p?' ('+u.p+')':''}</b>${u.t?' = '+u.t:''}, é outra palavra.</p>`;
+const s=SENT.find(s=>s[0].split(' ').includes(w.h));h+=`<p>Exemplo: ${s?s[0].replace(/ /g,'')+' · '+s[1]+' · '+s[2]:'repita em voz alta: '+w.p}</p>`}
+else h+=`<p>❌ Correta: <b>${q.ans}</b></p>${u&&u.h?`<p>Sua resposta: ${u.h}</p>`:''}<p>${q.ex||''}</p>`;return h+'</div>'}
+function endQ(){clearInterval(TM);const n=Z.defer?Z.qs.length:(Z.ok+Z.wr.length||1),r={ok:Z.ok,n,p:Math.round(Z.ok/n*100),wr:Z.wr,xp:Z.xp};Z.onEnd?Z.onEnd(r):resScreen(r)}
+function resScreen(r,ex){const b=r.p>=70?20:5;gain(b,5);view(`<div class="card c"><div class="hz">${r.p>=70?'🎉':'💪'}</div><h2>${r.ok}/${r.n} · ${r.p}%</h2><p>+${r.xp+b} XP</p>${ex||''}</div>`+(r.wr.length?'<h3>Revise seus erros</h3>'+r.wr.map(x=>`<div class="card"><div>${x.q.p}</div>${why(x.q,x.u)}</div>`).join(''):'')+`<button class="b" onclick="go('home')">Voltar ao mapa</button>`)}
+
+/* ===== TELAS ===== */
+ROUTES.home=()=>{view(`<div class="card"><b>Versão ensinada:</b> HSK 1 tradicional (HSK 2.0 · 150 palavras · 15 lições do livro HSK Standard Course 1). O padrão novo, HSK 3.0, tem outro escopo e <u>não</u> é misturado aqui.</div><div class="row"><button class="b" onclick="rev()">🔁 Revisar tudo (repetição espaçada)</button><button class="g" onclick="tc()">⏱️ Desafio contra o tempo</button></div><div class="map">`+W.map((w,i)=>{const o=i<S.unl;return`<button class="wd ${o?'':'lock'}" onclick="wo(${i})"><span class="ic">${o?w[1]:'🔒'}</span><b>Mundo ${i+1}</b><small>${w[0]}</small><small>${S.best[i]?'⭐ '+S.best[i]+'%':'&nbsp;'}</small></button>`}).join('')+'</div>')};
+function wo(i){i<S.unl?go('wv',i):toast('Passe no Boss do mundo anterior com 70% ou mais.')}
+ROUTES.wv=i=>{const w=W[i],n=V.filter(x=>x.w==i);view(`<h2>${w[1]} Mundo ${i+1} · ${w[0]}</h2><div class="card">🎯 Missão: aprender as ${n.length} palavras deste mundo e vencer o Boss (70% ou mais).</div><div class="card"><b>Gramática:</b> ${w[2]}</div><div class="row">`+[['📖 Aprender',`learn(${i})`],['🃏 Flashcards',`flash(V.filter(x=>x.w==${i}),'Flashcards')`],['🧩 Memória',`memg(${i})`],['✏️ Complete a frase',`cl(${i})`],['🔀 Monte a frase',`od(${i})`],['👂 Escuta',`es(${i})`],['💬 Conversação','cv()'],['🔁 Revisão anterior',`flash(V.filter(x=>x.w<=${i}),'Revisão')`],['👹 Boss final',`boss(${i})`]].map(x=>`<button class="${x[0][0]=='👹'?'b':'g'}" onclick="${x[1]}">${x[0]}</button>`).join('')+'</div><h3>Vocabulário</h3>'+n.map(x=>`<div class="wr"><span class="hz2">${x.h}</span> ${x.p} · ${x.t}</div>`).join(''))};
+/* Modo 1: Aprender */
+function learn(i){L={ws:V.filter(w=>w.w==i),i:0,w:i};lr()}
+function lr(){const w=L.ws[L.i];if(!w){L.ws.forEach(x=>S.lrn[x.id]=1);gain(15,5);return view(`<div class="card c"><h2>🌸 Palavras vistas!</h2><p>Agora treine nos outros modos e vença o Boss.</p><button class="b" onclick="go('wv',${L.w})">Continuar</button></div>`)}
+const tn=[...w.p.matchAll(/[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/g)].map(m=>TN[tone(m[0])]),s=SENT.find(s=>s[0].split(' ').includes(w.h));
+view(`<div class="bar"><span>Aprender</span><span>${L.i+1}/${L.ws.length}</span></div><div class="card c"><div class="hz">${w.h}</div><h2>${w.p}</h2><p>${w.t}</p><button class="g" onclick="say('${w.h}')">🔊 Ouvir</button><p><small>Tons: ${tn.length?tn.join(' + '):'neutro'}</small></p><p><small>Como memorizar: ouça, repita 3 vezes em voz alta e “desenhe” o caractere no ar.</small></p>${s?`<p>Exemplo: ${s[0].replace(/ /g,'')} · ${s[1]} · ${s[2]}</p>`:''}<button class="b" onclick="L.i++;lr()">Próxima</button></div>`);say(w.h)}
+/* Modo 2: Flashcards (com repetição espaçada) */
+function flash(p,t){F={q:wsrs(p,12),i:0,ok:0,t};fc()}
+function fc(){if(F.i>=F.q.length){gain(F.ok*5,F.ok);return view(`<div class="card c"><h2>Fim! ${F.ok}/${F.q.length}</h2><button class="b" onclick="go('home')">Mapa</button></div>`)}
+const w=F.q[F.i],r=Math.random()<.5;view(`<div class="bar"><span>${F.t}</span><span>${F.i+1}/${F.q.length}</span></div><div class="card c"><div class="hz">${r?w.h:w.t}</div><div id="bk" hidden><p class="hz2">${r?w.t:w.h}</p><p>${w.p} <button class="g" onclick="say('${w.h}')">🔊</button></p></div><button class="b" onclick="$('#bk').hidden=0;this.hidden=1;$('#fa').hidden=0">Virar</button><div id="fa" hidden><button class="g" onclick="fa(0)">Errei</button> <button class="b" onclick="fa(1)">Acertei</button></div></div>`)}
+function fa(k){const w=F.q[F.i],s=S.st[w.id]||(S.st[w.id]={c:0,e:0,t:0});k?s.c++:s.e++;s.t=Date.now();F.ok+=k;save();F.i++;fc()}
+/* Modo 3: Memória chinesa */
+function memg(i){const ws=sh(V.filter(w=>w.w==i)).slice(0,6);M={cs:sh(ws.flatMap(w=>[{k:w.id,x:w.h+'<br><small>'+w.p+'</small>'},{k:w.id,x:w.t}])),o:[],mv:0,lock:0,w:i};rm()}
+function rm(){view(`<div class="bar"><span>Memória: ligue Hanzi e português</span><span>${M.mv} jogadas</span></div><div class="grid">`+M.cs.map((c,j)=>{const u=c.d||M.o.includes(j);return`<button class="mc ${u?'up':''}" onclick="mf(${j})">${u?c.x:'🏮'}</button>`}).join('')+'</div>')}
+function mf(j){if(M.lock||M.cs[j].d||M.o.includes(j))return;M.o.push(j);rm();if(M.o.length<2)return;M.mv++;M.lock=1;const[a,b]=M.o;setTimeout(()=>{const ok=M.cs[a].k==M.cs[b].k;if(ok)M.cs[a].d=M.cs[b].d=1;beep(ok);M.o=[];M.lock=0;if(M.cs.every(c=>c.d)){gain(30,10);view(`<div class="card c"><h2>🎉 Completo em ${M.mv} jogadas!</h2><p>+30 XP</p><button class="b" onclick="go('wv',${M.w})">Continuar</button></div>`)}else rm()},700)}
+/* Modos 4, 5, 6, 7, 8, 9 */
+function cl(i){quiz({title:'Complete a frase',qs:sh(ps(i)).slice(0,6).map(s=>cq(s,pl(Math.max(i,2))))})}
+function od(i){quiz({title:'Monte a frase',qs:sh(ps(i)).slice(0,5).map(oq)})}
+function es(i){const u=V.filter(w=>w.w<=i&&!V.some(x=>x.id!=w.id&&x.p==w.p));quiz({title:'Escuta e identificação',qs:wsrs(u,10).map(w=>mq(w,2,pl(i)))})}
+function cv(){quiz({title:'Conversação',qs:CV.map(a=>{const o=sh(a.slice(1,4));return{p:a[0],o,c:o.indexOf(a[1]),ans:a[1],ex:a[4],cat:'Leitura'}})})}
+function rev(){flash(V.filter(w=>w.w<S.unl),'Revisão')}
+function tc(){const p=V.filter(w=>w.w<S.unl);quiz({title:'⏱️ Contra o tempo',time:60,fast:1,lives:S.lives,qs:[0,1,2].flatMap(()=>wsrs(p,p.length)).slice(0,60).map(w=>mx(w,p))})}
+function boss(i){const p=pl(i),ws=wsrs(V.filter(v=>v.w==i),6).concat(wsrs(p.filter(v=>v.w<i),2));
+quiz({title:'👹 Boss · Mundo '+(i+1),lives:S.lives,qs:sh(ws.map(w=>mx(w,p))).concat(sh(ps(i)).slice(0,2).map(s=>cq(s,p))),onEnd:r=>{S.hist.push({d:today(),n:'Boss '+(i+1),p:r.p});let m='<p>Precisa de 70% para avançar. Revise e tente de novo.</p>';if(r.p>=70){S.best[i]=Math.max(S.best[i]||0,r.p);if(i<14&&S.unl<i+2){S.unl=i+2;m=`<p class="gd">🔓 Mundo ${i+2} desbloqueado!</p>`}else m='<p class="gd">✅ Aprovado!</p>'}save();resScreen(r,m)}})}
+/* Pronúncia */
+ROUTES.tons=()=>{view(`<h2>🎧 Pinyin e tons</h2><div class="card"><p>Os 4 tons com a sílaba “ma” (toque para ouvir):</p><div class="row">`+[['妈','mā','1º alto e plano'],['麻','má','2º sobe'],['马','mǎ','3º desce e sobe'],['骂','mà','4º cai']].map(x=>`<button class="g" onclick="say('${x[0]}')">🔊 ${x[1]}<br><small>${x[2]}</small></button>`).join('')+`</div><p>Tom neutro: sílaba curta e leve, sem marca (吗 ma).</p><p><b>Iniciais:</b> b p m f · d t n l · g k h · j q x · zh ch sh r · z c s · y w.<br><b>Finais:</b> a o e i u ü · ai ei ao ou · an en ang eng ong · ia ie iao iu ian in iang ing · ua uo uai ui uan un uang · üe üan ün.</p><p><b>Regras:</b> 3º + 3º: o primeiro soa como 2º (你好 ní hǎo). 不 antes de 4º tom vira bú (不是). 一 antes de 4º vira yí (一个). Depois de j, q, x o “u” é lido como ü (qù).</p><button class="b" onclick="tq()">🎯 Treino de tons (escuta)</button></div>`)};
+function tq(){const ch=['妈','麻','马','骂'],py=['mā','má','mǎ','mà'];quiz({title:'Treino de tons',qs:[0,1,2,3,0,1,2,3].map(k=>({p:'Qual tom você ouviu?',au:ch[k],o:py,c:k,cat:'Auditiva',ans:py[k]+' ('+TN[k+1]+')',ex:'Compare: mā (alto), má (sobe), mǎ (afunda e sobe), mà (cai).'})).sort(()=>Math.random()-.5)})}
+/* Erros */
+ROUTES.err=()=>{const l=V.filter(w=>(S.st[w.id]||{}).e>0).sort((a,b)=>S.st[b.id].e-S.st[a.id].e);view('<h2>📝 Meus erros</h2>'+(l.length?`<button class="b" onclick="pe()">Praticar todos</button><div class="tw"><table><tr><th>Hanzi<th>Pinyin<th>Tradução<th>Erros<th>Última revisão<th></tr>`+l.map(w=>`<tr><td class="hz2">${w.h}<td>${w.p}<td>${w.t}<td>${S.st[w.id].e}<td>${new Date(S.st[w.id].t).toLocaleDateString('pt-BR')}<td><button class="g" onclick="pe(${w.id})">Praticar</button></tr>`).join('')+'</table></div>':'<div class="card">Nenhum erro por enquanto. Continue treinando!</div>'))};
+function pe(id){const l=id==null?V.filter(w=>(S.st[w.id]||{}).e>0):[V[id]];quiz({title:'Praticar erros',qs:l.slice(0,10).flatMap(w=>[mx(w,V),mq(w,1,V)]).slice(0,12)})}
+/* Simulado (questões criadas pelo app, não oficiais) */
+ROUTES.simv=()=>{view(`<h2>🎓 Simulado HSK 1</h2><div class="card">20 questões geradas a partir do vocabulário: 10 de compreensão auditiva e 10 de leitura. <b>São questões criadas aqui, não da prova oficial.</b> A nota é uma estimativa na escala de 200 pontos (corte aproximado: 120).</div><div class="row"><button class="b" onclick="sim(0)">Sem tempo</button><button class="b" onclick="sim(1200)">Com tempo (20 min)</button></div><h3>Histórico</h3>`+(S.hist.length?S.hist.slice(-8).reverse().map(x=>`<div class="wr">${x.d} · ${x.n} · ${x.p}%</div>`).join(''):'<small>Ainda sem testes.</small>'))};
+function sim(t){const u=V.filter(w=>!V.some(x=>x.id!=w.id&&x.p==w.p));
+quiz({title:'Simulado HSK 1',time:t,defer:1,qs:wsrs(u,10).map(w=>mq(w,2,V)).concat(wsrs(V,6).map(w=>mq(w,R([0,1]),V)),sh(SENT).slice(0,4).map(s=>cq(s,V))),onEnd:r=>{const c={Auditiva:[0,0],Leitura:[0,0]};Z.qs.forEach(q=>{const a=c[q.cat];a[1]++;if(q.r)a[0]++});S.hist.push({d:today(),n:'Simulado',p:r.p});save();
+const sc=Math.round(r.p*2),wk=[...new Set(r.wr.map(x=>x.q.w&&W[x.q.w.w][0]).filter(Boolean))].slice(0,3),pc=k=>c[k][0]/c[k][1];
+resScreen(r,`<p>Nota estimada: <b>${sc}/200</b> ${sc>=120?'(acima do corte aproximado de 120)':'(abaixo do corte aproximado de 120)'}</p><p>Auditiva: ${c.Auditiva[0]}/${c.Auditiva[1]} · Leitura: ${c.Leitura[0]}/${c.Leitura[1]}</p><p><b>Recomendação:</b> ${pc('Auditiva')<pc('Leitura')?'treine mais a escuta (modo Escuta e Pronúncia).':'treine mais leitura de Hanzi e frases.'}${wk.length?' Revise: '+wk.join(', ')+'.':''}</p>`)}})}
+/* Painel */
+ROUTES.dash=()=>{const ks=[...Array(7)].map((_,i)=>new Date(Date.now()-(6-i)*864e5).toLocaleDateString('sv')),xs=ks.map(k=>S.days[k]||0),mx=Math.max(...xs,1),
+ln=V.filter(w=>S.lrn[w.id]||(S.st[w.id]||{}).c>0).length,done=Object.values(S.best).filter(p=>p>=70).length,avg=S.hist.length?Math.round(S.hist.reduce((a,x)=>a+x.p,0)/S.hist.length):0,
+weak=V.filter(w=>(S.st[w.id]||{}).e>0).sort((a,b)=>S.st[b.id].e-S.st[a.id].e).slice(0,5),nx=Math.min(S.unl,15)-1,
+md=[['🥉','Primeiros passos (50 XP)',S.xp>=50],['🥈','500 XP',S.xp>=500],['🥇','1500 XP',S.xp>=1500],['🔥','3 dias seguidos',S.streak>=3],['🌸','7 dias seguidos',S.streak>=7],['🏮','Mundo 1 concluído',(S.best[0]||0)>=70],['🐉','5 mundos concluídos',done>=5],['🎓','Simulado ≥ 60%',S.hist.some(x=>x.n=='Simulado'&&x.p>=60)]];
+view(`<h2>📊 Painel</h2><div class="card"><b>Nível ${Math.floor(S.xp/150)+1}</b> · ${S.xp} XP · 🔥 ${S.streak} dia(s) seguidos<div class="pg"><i style="width:${S.xp%150/1.5}%"></i></div></div><div class="card">Vocabulário aprendido: <b>${ln}/${V.length}</b><div class="pg"><i style="width:${ln/V.length*100}%"></i></div>Conclusão dos mundos: <b>${Math.round(done/15*100)}%</b> · Aproveitamento nos testes: <b>${avg}%</b></div><div class="card"><b>Evolução semanal (XP por dia)</b><div class="bars">${xs.map(x=>`<i style="height:${x/mx*100}%" title="${x} XP"></i>`).join('')}</div></div><div class="card"><b>Pontos fracos:</b> ${weak.length?weak.map(w=>`${w.h} (${w.p})`).join(' · '):'ainda sem erros registrados'}</div><div class="card"><b>Próxima missão:</b> Mundo ${nx+1} · ${W[nx][0]} <button class="b" onclick="go('wv',${nx})">Ir</button></div><div class="card"><b>Medalhas e conquistas</b><div class="row">${md.map(m=>`<span class="pill" style="opacity:${m[2]?1:.35}">${m[0]} ${m[1]}</span>`).join('')}</div></div><div class="card"><b>Ranking pessoal (melhores notas)</b>${S.hist.length?[...S.hist].sort((a,b)=>b.p-a.p).slice(0,5).map((x,i)=>`<div class="wr">${i+1}º · ${x.p}% · ${x.n} · ${x.d}</div>`).join(''):'<br><small>Faça um Boss ou simulado.</small>'}</div>`)};
+/* Plano de 30 dias */
+ROUTES.plan=()=>{let h='<h2>📅 Plano de 30 dias</h2><div class="card">5 blocos de 10 min por dia (50 min): vocabulário, pronúncia, gramática, exercícios e revisão. Teste de revisão nos dias 7, 14, 21 e 28; simulado completo no dia 30.</div>';
+for(let d=1;d<=30;d++){const i=Math.min(14,(d-1)>>1),dn=S.plan[d],ts=d%7==0&&d<30;h+=`<details class="card"><summary>${dn?'✅':'⬜'} Dia ${d} · Mundo ${i+1} ${W[i][0]}${ts?' · 📝 Teste':''}${d==30?' · 🎓 Simulado':''}</summary><div class="row"><button class="g" onclick="learn(${i})">📖 Vocabulário</button><button class="g" onclick="go('tons')">🎧 Pronúncia</button><button class="g" onclick="go('wv',${i})">📚 Gramática</button><button class="g" onclick="cl(${i})">✏️ Exercícios</button><button class="g" onclick="flash(V.filter(x=>x.w<=${i}),'Revisão')">🔁 Revisão</button>${ts?`<button class="b" onclick="wk(${i})">📝 Teste da semana</button>`:''}${d==30?'<button class="b" onclick="sim(1200)">🎓 Simulado completo</button>':''}<button class="b" onclick="pd(${d})">${dn?'Desmarcar':'Concluir dia'}</button></div></details>`}view(h)};
+function pd(d){S.plan[d]=S.plan[d]?0:1;if(S.plan[d]&&!S.paid[d]){S.paid[d]=1;gain(25,10)}save();go('plan')}
+function wk(i){const p=pl(i);quiz({title:'Teste de revisão',qs:wsrs(p,10).map(w=>mx(w,p)),onEnd:r=>{S.hist.push({d:today(),n:'Teste semanal',p:r.p});save();resScreen(r)}})}
+/* Configurações */
+ROUTES.cfg=()=>{view(`<h2>⚙️ Configurações</h2><div class="card row"><button class="g" onclick="S.snd^=1;save();go('cfg')">Sons: ${S.snd?'ligados':'desligados'}</button><button class="g" onclick="S.lives^=1;save();go('cfg')">Vidas (3 por sessão): ${S.lives?'ligadas':'desligadas'}</button></div><div class="card"><button class="g" id="rs" onclick="rs()">Reiniciar progresso</button></div>`)};
+function rs(){if(!rs.c){rs.c=1;$('#rs').textContent='Clique de novo para apagar tudo';setTimeout(()=>rs.c=0,4000)}else{rs.c=0;S=JSON.parse(JSON.stringify(def));save();go('home')}}
+/* ===== INÍCIO ===== */
+load();hdr();
+for(let i=0;i<7;i++){const s=document.createElement('span');s.className='pt';s.textContent='🌸';s.style.cssText=`left:${i*15}%;animation-duration:${14+i*2}s;animation-delay:-${i*3}s`;document.body.appendChild(s)}
+try{speechSynthesis.getVoices()}catch(e){}
+go('home');
+</script>
+</body>
+</html>
